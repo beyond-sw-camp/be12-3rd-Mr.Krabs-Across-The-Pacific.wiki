@@ -1,1 +1,4 @@
-Welcome to the be12-3rd-Mr.Krabs-Across-The-Pacific wiki!
+# 설치 방법
+[설치방법 바로가기]()
+
+#
