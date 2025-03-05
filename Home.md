@@ -1,6 +1,9 @@
 # 설치 방법
 [설치방법 바로가기](https://github.com/beyond-sw-camp/be12-3rd-Mr.Krabs-Across-The-Pacific/wiki/How-to-Install)
 
+# 패키지 구조
+[패키지 구조 바로가기](https://github.com/beyond-sw-camp/be12-3rd-Mr.Krabs-Across-The-Pacific/wiki/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B5%AC%EC%A1%B0-%EC%84%A4%EB%AA%85)
+
 # 소프트웨어 아키텍처
 [소프트웨어 아키텍처 바로가기](https://github.com/beyond-sw-camp/be12-3rd-Mr.Krabs-Across-The-Pacific/wiki/Software-Architecture)
 
