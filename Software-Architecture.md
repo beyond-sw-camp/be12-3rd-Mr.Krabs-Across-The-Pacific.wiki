@@ -12,6 +12,7 @@ Backend 서버를 Web Layer, Service Layer, Repository Layer의 3개의 계층�
 - Service Layer는 dto를 전달 받아 주요 기능을 수행하여 이를 Entity로 전환하여  Repository Layer에 전달한다.
 - Repository Layer는 해당 Entity를 database에 전달한다.
 
+![이미지](https://github.com/beyond-sw-camp/be12-3rd-Mr.Krabs-Across-The-Pacific/blob/develop/images/software%20architecture.png)
 
 ### DTO 사용
 DTO는 HTTP요청, 응답을 보내는 형식을 정의한다.  
