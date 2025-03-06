@@ -200,6 +200,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 </pre>
 
 === 로그인 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -275,6 +276,17 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
   "message" : "이미 언팔로우한 사용자입니다"
   "result" : null
 }
+== 포트폴리오 관련 에러 ==
+=== 포트폴리오 생성 실패 ===
+ TODO
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "PORTFOLIO",
+  "message" : "포트폴리오를 생성하는 데에 실패했습니다."
+  "result" : null
+}
+</pre>
 
 === 한 유저의 포트폴리오 불러오기 실패 ===
 <pre>
@@ -287,6 +299,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 </pre>
 
 === 한 유저가 만든 모든 포트폴리오 리스트 불러오기 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -296,6 +309,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 }
 </pre>
 === 신규 포트폴리오 리스트 불러오기 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -305,6 +319,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 }
 </pre>
 === 이번 분기의 인기 포트폴리오 리스트 불러오기 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -314,6 +329,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 }
 </pre>
 === 누적 좋아요 수에 따른 포트폴리오 리스트 불러오기 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -322,7 +338,64 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
   "result" : null
 }
 </pre>
+=== 관심 포트폴리오 북마크 실패 ===
+ TODO
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "PORTFOLIO",
+  "message" : "포트폴리오 북마크에 실패했습니다."
+  "result" : null
+}
+</pre>
+
+=== 관심 포트폴리오 북마크 해제 실패 ===
+ TODO
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "PORTFOLIO",
+  "message" : "포트폴리오 북마크 해제에 실패했습니다."
+  "result" : null
+}
+</pre>
+
+=== 포트폴리오 답글 목록 불러오기 실패 ===
+ TODO
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "PORTFOLIO",
+  "message" : ""
+  "result" : null
+}
+</pre>
+
+=== 포트폴리오 답글 등록 실패 ===
+ TODO
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "PORTFOLIO",
+  "message" : ""
+  "result" : null
+}
+</pre>
+=== 포트폴리오 답글 삭제 실패 ===
+ TODO
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "PORTFOLIO",
+  "message" : ""
+  "result" : null
+}
+</pre>
+
+== 주식 관련 에러 ==
+
 === 특정 주식 상세 정보 불러오기 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -341,6 +414,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 }
 </pre>
 === 주식 리스트 정보 불러오기 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -350,6 +424,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 }
 </pre>
 === 주식 그래프 리스트 불러오기 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -358,38 +433,18 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 }
 </pre>
 === 주식 답글 목록 불러오기 실패 ===
-포트폴리오와 주식 종목에 맞게 이 문단을 복사하여 사용하세요.
-
+ TODO
 <pre>
 {
   "isSuccess" : false,
-  "code" : "",
+  "code" : "STOCK",
   "message" : ""
   "result" : null
 }
 </pre>
 
-
-=== 관심 포트폴리오 북마크 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "PORTFOLIO",
-  "message" : "포트폴리오 북마크에 실패했습니다."
-  "result" : null
-}
-</pre>
-
-=== 관심 포트폴리오 북마크 해제 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "PORTFOLIO",
-  "message" : "포트폴리오 북마크 해제에 실패했습니다."
-  "result" : null
-}
-</pre>
 === 관심 종목 등록 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -399,6 +454,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 }
 </pre>
 === 관심 종목 삭제 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
@@ -407,33 +463,28 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
   "result" : null
 }
 </pre>
-=== 포트폴리오 생성 실패 ===
+
+=== 주식 답글 등록 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
-  "code" : "PORTFOLIO",
-  "message" : "포트폴리오를 생성하는 데에 실패했습니다."
-  "result" : null
-}
-</pre>
-=== 포트폴리오 답글 등록 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "PORTFOLIO",
+  "code" : "STOCK",
   "message" : ""
   "result" : null
 }
 </pre>
-=== 포트폴리오 답글 삭제 실패 ===
+=== 주식 답글 삭제 실패 ===
+ TODO
 <pre>
 {
   "isSuccess" : false,
-  "code" : "PORTFOLIO",
+  "code" : "STOCK",
   "message" : ""
   "result" : null
 }
 </pre>
+
 == 성공 응답 ==
 <pre>
 {
