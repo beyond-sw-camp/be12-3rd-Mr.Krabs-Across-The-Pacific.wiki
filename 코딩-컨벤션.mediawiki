@@ -1,8 +1,8 @@
-# 코딩 컨벤션
-## 📌 명명 규칙 (Naming Convention)
-### 1️⃣ DB의 컬럼 명은 snake_case, 코드에서 변수 명은 camelCase를  사용
+= 코딩 컨벤션 =
+== 📌 명명 규칙 (Naming Convention) ==
+=== 1️⃣ DB의 컬럼 명은 snake_case, 코드에서 변수 명은 camelCase를  사용 ===
 
-### 2️⃣ ID 및 변수 명명 규칙
+=== 2️⃣ ID 및 변수 명명 규칙 ===
 1. 자기 자신의 IDX : idx 사용
 
 예) bookmarkIdx, portfolioIdx (X) → idx (O)
@@ -12,7 +12,7 @@
 
 예) userId, portfolioId (O)
 
-### 3️⃣ DTO 명명 규칙
+=== 3️⃣ DTO 명명 규칙 ===
 > 프론트엔드 → 백엔드 요청 (Req)
 
 요청 DTO는 <Instance>Req 형식으로 명명
@@ -25,7 +25,7 @@
 
 예) PortfolioResp라는 Dto 내부에서 portfolioName (X) → name (O)
 
-### 4️⃣ DTO 리스트 명명 규칙
+=== 4️⃣ DTO 리스트 명명 규칙 ===
 리스트를 반환하는 경우
 List<Instance> 형태 사용
 예) StockListResp 내부의 리스트 요소는 StockInstanceResp
@@ -37,7 +37,7 @@ StockListResp {
 }
 ```
 
-## 📌 DTO 클래스 설계 원칙
+== 📌 DTO 클래스 설계 원칙 ==
 
 각 테이블의 데이터는 개별적으로 사용되기보다는 다른 테이블과 조인하여 활용되는 경우가 많음.
 
@@ -45,7 +45,7 @@ StockListResp {
 
 이를 통해 재사용성이 증가하고, 객체 간의 의존성을 줄일 수 있음.
 
-### ✅ 권장 예시
+=== ✅ 권장 예시 ===
 DTO를 별도의 클래스 파일로 분리
 ```java
 //PortfolioInstanceResp.java
@@ -70,7 +70,7 @@ public class PortfolioCreateReq {
     public Portfolio toEntity(){};
 }
 ```
-### ✅ 기대 효과
+== ✅ 기대 효과 ==
 
 코드 가독성 향상: DTO의 역할이 명확해짐.
 
@@ -80,24 +80,24 @@ public class PortfolioCreateReq {
 
 👉 프로젝트의 일관성을 유지하기 위해, DTO는 별도의 클래스 파일로 생성
 
-## DTO 사용
+== DTO 사용 ==
 DTO는 HTTP요청, 응답을 보내는 형식을 정의한다.  
 Database에 저장하는 Entity와 분리하며 HTTP요청, 응답의 추상화를 위하여 작성한다.
 HTTP Request DTO는 POST요청 시 Body를 구현하며 각 구현 객체에 따라 DTO를 분리하여 작성한다.  
 HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하여 성공여부, 응답코드, 응답 메시지, 본문의 값을 언제나 보낼 수 있도록 한다.  
 성공 응답은 Controller에서, 실패 응답은 ExceptionHandler에서 보내도록 한다.
 
-## 📌 더 나은 의견이 있으면 논의 후 업데이트
+== 📌 더 나은 의견이 있으면 논의 후 업데이트 ==
 
-## 📝History
+== 📝History ==
 2025.02.18 명명 규칙 (Naming Convention) 추가
 
 2025.02.18  DTO 클래스 설계 원칙 추가 
 
 2025.02.19 DTO 리스트 명명 규칙에서 마지막 Dto는 적지 않기로 수정 (PortfolioInstanceRespDto -> PortfolioInstanceResp)
 
-# Response 구조
-== Base Response 클래스 ==
+== Response 구조 ==
+=== Base Response 클래스 ===
 * 이름: BaseResponse
 {| style="text-align:center"
 ! 이름 !! 타입 !! 설명
