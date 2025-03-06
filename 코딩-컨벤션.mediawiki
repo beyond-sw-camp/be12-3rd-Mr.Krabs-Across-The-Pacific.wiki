@@ -123,13 +123,13 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 * public BaseResponse success(T result)
 :* 성공 결과를 반환합니다.
 
-== Error Response ==
+== 일반 에러 ==
 
 === 404 Error : 일반적인 없는 URL 접근 ===
 <pre>
 {
   "isSuccess" : false,
-  "code" : "404",
+  "code" : "COMMON404",
   "message" : "없는 URL입니다"
   "result" : null
 }
@@ -138,26 +138,150 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "403",
+  "code" : "COMMON403",
   "message" : "접근 권한이 없습니다"
   "result" : null
 }
 </pre>
+
+
+=== 400 Error : 일반적인 에러 응답 ===
+어떤 에러 응답을 써야 할지 모를 때 임시로 사용합니다.
+
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "COMMON400",
+  "message" : "잘못된 요청입니다."
+  "result" : null
+}
+</pre>
+
+=== 401 Error : 로그인 필요 ===
+
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "COMMON401",
+  "message" : "인증이 필요합니다."
+  "result" : null
+}
+</pre>
+
+=== 서버 내부 에러 ===
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "COMMON500",
+  "message" : "서버 에러, 관리자에게 문의 바랍니다."
+  "result" : null
+}
+</pre>
+
+== 회원 관련 에러 ==
 === 유저 정보 불러오기 실패 ===
 <pre>
 {
   "isSuccess" : false,
-  "code" : "10101",
-  "message" : "유저 정보를 불러올 수 없습니다"
+  "code" : "MEMBER4001",
+  "message" : "사용자가 없습니다."
   "result" : null
 }
 </pre>
-=== 한 유저의 포트폴리오 리스트 불러오기 실패 ===
+
+=== 정보 누락으로 인한 회원 가입 실패(예: 닉네임 없을 경우) ===
 <pre>
 {
   "isSuccess" : false,
-  "code" : "10201",
-  "message" : "홍길동 유저의 예시 1 포트폴리오를 불러오는 데에 실패했습니다."
+  "code" : "MEMBER4002",
+  "message" : "필수 정보가 누락되었습니다."
+  "result" : null
+}
+</pre>
+
+=== 로그인 실패 ===
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "",
+  "message" : "로그인에 실패했습니다."
+  "result" : null
+}
+</pre>
+
+=== 유저 정보 변경 실패 ===
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "MEMBER4003",
+  "message" : "사용자 정보 갱신에 실패했습니다."
+  "result" : null
+}
+</pre>
+
+
+=== 팔로우 실패 ===
+* 일반적인 경우
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "MEMBER4004",
+  "message" : "사용자 팔로우에 실패했습니다"
+  "result" : null
+}
+</pre>
+* 스스로 팔로우를 시도할 경우
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "MEMBER4006",
+  "message" : "스스로 팔로우할 수 없습니다"
+  "result" : null
+}
+</pre>
+* 이미 팔로우를 한 경우
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "MEMBER4008",
+  "message" : "이미 팔로우한 사용자입니다"
+  "result" : null
+}
+</pre>
+=== 언팔로우 실패 ===
+* 일반적인 경우
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "MEMBER4005",
+  "message" : "사용자 언팔로우에 실패했습니다."
+  "result" : null
+}
+</pre>
+* 스스로 언팔로우를 시도할 경우
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "MEMBER4007",
+  "message" : "스스로 언팔로우할 수 없습니다"
+  "result" : null
+}
+</pre>
+* 이미 언팔로우를 한 경우
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "MEMBER4009",
+  "message" : "이미 언팔로우한 사용자입니다"
+  "result" : null
+}
+
+=== 한 유저의 포트폴리오 불러오기 실패 ===
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "PORTFOLIO4001",
+  "message" : "게시글이 없습니다."
   "result" : null
 }
 </pre>
@@ -166,8 +290,8 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "20201",
-  "message" : "홍길동 유저의 포트폴리오 목록을 불러오는 데에 실패했습니다."
+  "code" : "PORTFOLIO",
+  "message" : ""
   "result" : null
 }
 </pre>
@@ -175,8 +299,8 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "20301",
-  "message" : "신규 포트폴리오 목록을 불러오는 데에 실패했습니다."
+  "code" : "PORTFOLIO",
+  "message" : ""
   "result" : null
 }
 </pre>
@@ -184,8 +308,8 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "20302",
-  "message" : "이번 분기 인기 포트폴리오 목록을 불러오는 데에 실패했습니다."
+  "code" : "PORTFOLIO",
+  "message" : ""
   "result" : null
 }
 </pre>
@@ -193,8 +317,8 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "20303",
-  "message" : "누적 인기 포트폴리오 목록을 불러오는 데에 실패했습니다."
+  "code" : "PORTFOLIO",
+  "message" : ""
   "result" : null
 }
 </pre>
@@ -202,7 +326,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "30101",
+  "code" : "STOCK",
   "message" : "주식 정보를 불러오는 데에 실패했습니다."
   "result" : null
 }
@@ -211,7 +335,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "30102",
+  "code" : "STOCK",
   "message" : "주식 그래프를 불러오는 데에 실패했습니다."
   "result" : null
 }
@@ -220,7 +344,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "30201",
+  "code" : "STOCK",
   "message" : "주식 종목 리스트를 불러오는 데에 실패했습니다."
   "result" : null
 }
@@ -229,70 +353,28 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "30202",
+  "code" : "STOCK",
   "message" : "주식 종목 별 주가 그래프를 불러오는 데에 실패했습니다."
 }
 </pre>
-=== 답글 목록 불러오기 실패 ===
+=== 주식 답글 목록 불러오기 실패 ===
+포트폴리오와 주식 종목에 맞게 이 문단을 복사하여 사용하세요.
+
 <pre>
 {
   "isSuccess" : false,
-  "code" : "40201",
-  "message" : "댓글 목록을 불러오는 데에 실패했습니다."
-  "result" : null
-}
-</pre>
-=== 회원 가입 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "10301",
-  "message" : "회원 가입에 실패했습니다."
-  "result" : null
-}
-</pre>
-=== 유저 정보 변경 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "10302",
-  "message" : "유저 정보 변경에 실패했습니다."
-  "result" : null
-}
-</pre>
-=== 로그인 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "10303",
-  "message" : "로그인에 실패했습니다."
+  "code" : "",
+  "message" : ""
   "result" : null
 }
 </pre>
 
-=== 팔로우 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "10304",
-  "message" : "사용자 팔로우에 실패했습니다."
-  "result" : null
-}
-</pre>
-=== 언팔로우 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "10305",
-  "message" : "사용자 언팔로우에 실패했습니다."
-  "result" : null
-}
-</pre>
+
 === 관심 포트폴리오 북마크 실패 ===
 <pre>
 {
   "isSuccess" : false,
-  "code" : "10306",
+  "code" : "PORTFOLIO",
   "message" : "포트폴리오 북마크에 실패했습니다."
   "result" : null
 }
@@ -302,7 +384,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "10307",
+  "code" : "PORTFOLIO",
   "message" : "포트폴리오 북마크 해제에 실패했습니다."
   "result" : null
 }
@@ -311,7 +393,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "10308",
+  "code" : "STOCK",
   "message" : "관심 종목 등록에 실패했습니다."
   "result" : null
 }
@@ -320,7 +402,7 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "10309",
+  "code" : "STOCK",
   "message" : "관심 종목 삭제에 실패했습니다."
   "result" : null
 }
@@ -329,30 +411,30 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 <pre>
 {
   "isSuccess" : false,
-  "code" : "10310",
+  "code" : "PORTFOLIO",
   "message" : "포트폴리오를 생성하는 데에 실패했습니다."
   "result" : null
 }
 </pre>
-=== 답글 등록 실패 ===
+=== 포트폴리오 답글 등록 실패 ===
 <pre>
 {
   "isSuccess" : false,
-  "code" : "40101",
-  "message" : "댓글 작성에 실패했습니다."
+  "code" : "PORTFOLIO",
+  "message" : ""
   "result" : null
 }
 </pre>
-=== 답글 삭제 실패 ===
+=== 포트폴리오 답글 삭제 실패 ===
 <pre>
 {
   "isSuccess" : false,
-  "code" : "40102",
-  "message" : "댓글 삭제에 실패했습니다."
+  "code" : "PORTFOLIO",
+  "message" : ""
   "result" : null
 }
 </pre>
-== Success Response ==
+== 성공 응답 ==
 <pre>
 {
   "isSuccess" : true,
@@ -361,10 +443,10 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 </pre>
 result는 단일한 객체거나, 객체 리스트일 수 있다.
 <!-- 아래 회원가입 성공 문단을 복붙하면 됩니다.-->
-=== 회원가입 성공 ===
+=== 회원가입 성공 예시 ===
 <pre>
 {
   "isSuccess" : true,
-  "result": "성공"
+  "result": "회원 가입에 성공했습니다."
 }
 </pre>
