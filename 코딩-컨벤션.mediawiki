@@ -95,7 +95,8 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
 2025.02.18  DTO 클래스 설계 원칙 추가 
 
 2025.02.19 DTO 리스트 명명 규칙에서 마지막 Dto는 적지 않기로 수정 (PortfolioInstanceRespDto -> PortfolioInstanceResp)
-
+= 에러 응답 구조 =
+ Note: pre 태그 안의 메세지와 코드를 고치고 TODO라 쓰인 줄을 지우세요
 == Response 구조 ==
 === Base Response 클래스 ===
 * 이름: BaseResponse
@@ -404,15 +405,6 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
   "result" : null
 }
 </pre>
-=== 주식 그래프 하나 불러오기 실패 ===
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "STOCK",
-  "message" : "주식 그래프를 불러오는 데에 실패했습니다."
-  "result" : null
-}
-</pre>
 === 주식 리스트 정보 불러오기 실패 ===
  TODO
 <pre>
@@ -423,26 +415,6 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
   "result" : null
 }
 </pre>
-=== 주식 그래프 리스트 불러오기 실패 ===
- TODO
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "STOCK",
-  "message" : "주식 종목 별 주가 그래프를 불러오는 데에 실패했습니다."
-}
-</pre>
-=== 주식 답글 목록 불러오기 실패 ===
- TODO
-<pre>
-{
-  "isSuccess" : false,
-  "code" : "STOCK",
-  "message" : ""
-  "result" : null
-}
-</pre>
-
 === 관심 종목 등록 실패 ===
  TODO
 <pre>
@@ -460,6 +432,17 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
   "isSuccess" : false,
   "code" : "STOCK",
   "message" : "관심 종목 삭제에 실패했습니다."
+  "result" : null
+}
+</pre>
+
+=== 주식 답글 목록 불러오기 실패 ===
+ TODO
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "STOCK",
+  "message" : ""
   "result" : null
 }
 </pre>
@@ -482,6 +465,24 @@ HTTP Response DTO는 일관적인 응답을 위해서 BaseResponse를 구현하�
   "code" : "STOCK",
   "message" : ""
   "result" : null
+}
+</pre>
+
+=== 주식 그래프 하나 불러오기 실패 ===
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "STOCK4041",
+  "message" : "그래프 데이터를 불러올 수 없습니다."
+  "result" : null
+}
+</pre>
+=== 한 종목의 최근 가격 불러오기 실패 ===
+<pre>
+{
+  "isSuccess" : false,
+  "code" : "STOCK4042",
+  "message" : "최근 가격을 불러올 수 없습니다."
 }
 </pre>
 
